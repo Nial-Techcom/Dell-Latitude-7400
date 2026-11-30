@@ -18,14 +18,20 @@ sudo bash installation.sh
 
 Le script vérifie d’abord le modèle, Debian 13 et l’identifiant du capteur. Il demande ensuite une confirmation avant d’installer les dépendances de compilation et les paquets Debian. Il récupère le pilote Broadcom depuis Launchpad, construit une version TOD de libfprint correspondant exactement aux paquets présents, puis prépare son lancement avec fprintd.
 
-Après l’installation, inscris ton doigt comme utilisateur normal :
+Redémarre fprintd pour charger la configuration ajoutée :
+
+```bash
+sudo systemctl restart fprintd
+```
+
+Après cela, inscris ton doigt comme utilisateur normal :
 
 ```bash
 fprintd-enroll -f right-index-finger "$USER"
 fprintd-verify "$USER"
 ```
 
-Le premier accès au capteur peut mettre à jour le micrologiciel du ControlVault. Branche le PC au secteur et ne l’éteins pas pendant cette opération. Le script n’inscrit pas d’empreinte et n’active pas l’authentification PAM automatiquement.
+Le premier accès au capteur peut mettre à jour le micrologiciel du ControlVault. Branche le PC au secteur et ne l’éteins pas pendant cette opération. Le script n’inscrit pas d’empreinte et n’active pas l’authentification PAM automatiquement. L’inscription est faite localement par fprintd; le script et le dépôt n’envoient pas de données biométriques à GitHub.
 
 Quand l’inscription et la vérification fonctionnent, active l’authentification par empreinte :
 
@@ -74,4 +80,4 @@ Les bibliothèques versionnées peuvent ensuite être supprimées de `/opt/dell-
 - [Paquet fprintd de Debian Trixie](https://packages.debian.org/trixie/fprintd)
 - [Pilote Broadcom TOD publié sur Launchpad](https://git.launchpad.net/libfprint-2-tod1-broadcom)
 - [Branche libfprint avec prise en charge TOD](https://gitlab.freedesktop.org/3v1n0/libfprint)
-- [Guide Dell Latitude 7400](https://www.dell.com/support/manuals/en-us/latitude-14-7400-laptop/latitude-7400-setup-and-specifications/fingerprint-reader?guid=guid-de66c518-3515-45c2-b2df-e580ccd08fb5&lang=en-us)
+- [Guide Dell Latitude 7400](https://dl.dell.com/topicspdf/latitude-14-7400-laptop_owners-manual2_en-us.pdf)
